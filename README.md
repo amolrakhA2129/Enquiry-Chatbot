@@ -28,6 +28,7 @@ VIDHUR AI is a smart, multilingual chatbot designed to simplify the college sele
 
 - 🤖 **AI-Powered Responses**: Leverages Groq API with LLaMA 3.1 for intelligent conversations
 - 🌐 **Multilingual Support**: Communicate in English, Hindi, and Marathi
+- 🌙 **Dark/Light Mode Toggle**: Switch between themes for comfortable viewing in any lighting condition
 - 📱 **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
 - 💬 **Conversational Interface**: Natural, friendly chat experience
 - 📊 **Structured Data**: Tables and formatted responses for easy understanding
@@ -98,6 +99,20 @@ Before you begin, ensure you have:
    - Click the chat icon to open the chatbot
    - Ask questions about engineering colleges in Pune
    - Enjoy your AI-powered college advisor! 🎓
+
+### 🌙 Dark Mode Feature
+
+VIDHUR AI now includes a **Dark/Light Mode toggle** for enhanced user experience:
+
+- **Toggle Theme**: Click the moon/sun icon (🌙/☀️) in the top-right corner of the navbar
+- **Automatic Persistence**: Your theme preference is automatically saved and restored on future visits
+- **System-Friendly**: Dark mode reduces eye strain in low-light environments
+- **Smooth Transitions**: All UI elements smoothly transition between themes
+
+**How to use:**
+1. Look for the theme toggle button in the navigation bar (moon icon for dark mode, sun icon for light mode)
+2. Click the button to instantly switch between light and dark themes
+3. Your preference will be remembered for all future sessions
 
 ---
 

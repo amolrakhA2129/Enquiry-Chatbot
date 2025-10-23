@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Mode Test - VIDHUR AI</title>
+    <style>
+        /* Quick test styles for dark mode verification */
+        body {
+            font-family: Century Gothic, sans-serif;
+            margin: 0;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        /* Light theme (default) */
+        :root {
+            --bg-primary: #ffffff;
+            --text-primary: #333333;
+            --accent-color: #007bff;
+        }
+        
+        /* Dark theme */
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --text-primary: #ffffff;
+            --accent-color: #4dabf7;
+        }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        
+        .test-section {
+            padding: 20px;
+            margin: 10px 0;
+            border: 1px solid var(--accent-color);
+            border-radius: 8px;
+        }
+        
+        button {
+            background-color: var(--accent-color);
+            color: var(--bg-primary);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌙 VIDHUR AI - Dark Mode Test</h1>
+    
+    <div class="test-section">
+        <h2>Theme Toggle Test</h2>
+        <p>Click the button below to test the dark mode toggle:</p>
+        <button onclick="toggleTheme()">🌙 Toggle Dark Mode</button>
+        <button onclick="testLocal()">💾 Test LocalStorage</button>
+    </div>
+    
+    <div class="test-section">
+        <h3>Current Theme: <span id="current-theme">Light</span></h3>
+        <p>This section tests how content looks in both light and dark modes.</p>
+        <ul>
+            <li>Text readability</li>
+            <li>Border visibility</li>
+            <li>Button styling</li>
+            <li>Overall contrast</li>
+        </ul>
+    </div>
+    
+    <script>
+        function toggleTheme() {
+            const root = document.documentElement;
+            const currentTheme = root.hasAttribute('data-theme') ? 'dark' : 'light';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            if (newTheme === 'dark') {
+                root.setAttribute('data-theme', 'dark');
+            } else {
+                root.removeAttribute('data-theme');
+            }
+            
+            document.getElementById('current-theme').textContent = 
+                newTheme.charAt(0).toUpperCase() + newTheme.slice(1);
+                
+            localStorage.setItem('vidhur-theme', newTheme);
+            console.log('Theme changed to:', newTheme);
+        }
+        
+        function testLocal() {
+            const saved = localStorage.getItem('vidhur-theme');
+            alert('Saved theme in localStorage: ' + (saved || 'none'));
+        }
+        
+        // Initialize on load
+        function initTheme() {
+            const saved = localStorage.getItem('vidhur-theme') || 'light';
+            if (saved === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+            document.getElementById('current-theme').textContent = 
+                saved.charAt(0).toUpperCase() + saved.slice(1);
+        }
+        
+        initTheme();
+    </script>
+</body>
+</html>
