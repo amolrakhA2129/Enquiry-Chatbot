@@ -1,0 +1,12 @@
+# Hacktoberfest 2025 Configuration
+
+# List of labels for Hacktoberfest PRs
+hacktoberfest:
+  # PRs with these labels will be counted for Hacktoberfest
+  labels:
+    - hacktoberfest
+    - good first issue
+    - help wanted
+    - enhancement
+    - bug
+    - documentation
