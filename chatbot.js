@@ -1394,3 +1394,159 @@ We appreciate your input and will use it to improve VIDHUR AI. Our team will rev
     alert("📝 Please provide some feedback to help us improve!");
   }
 }
+
+// ========================================
+// DARK MODE / LIGHT MODE THEME FUNCTIONALITY
+// ========================================
+
+/**
+ * Initialize theme on page load
+ * Checks localStorage for saved theme preference, defaults to light mode
+ */
+function initializeTheme() {
+  // Get saved theme from localStorage or default to 'light'
+  const savedTheme = localStorage.getItem('vidhur-theme') || 'light';
+  
+  // Apply the theme
+  applyTheme(savedTheme);
+  
+  // Update icon based on current theme
+  updateThemeIcon(savedTheme);
+  
+  console.log(`🎨 Theme initialized: ${savedTheme} mode`);
+}
+
+/**
+ * Apply theme to the document
+ * @param {string} theme - 'light' or 'dark'
+ */
+function applyTheme(theme) {
+  const root = document.documentElement;
+  
+  if (theme === 'dark') {
+    root.setAttribute('data-theme', 'dark');
+  } else {
+    root.removeAttribute('data-theme');
+  }
+}
+
+/**
+ * Update the theme toggle icon
+ * @param {string} theme - 'light' or 'dark'
+ */
+function updateThemeIcon(theme) {
+  const themeIcon = document.getElementById('theme-icon');
+  
+  if (themeIcon) {
+    if (theme === 'dark') {
+      // Show sun icon for switching to light mode
+      themeIcon.className = 'ri-sun-line';
+      themeIcon.parentElement.title = 'Switch to Light Mode';
+    } else {
+      // Show moon icon for switching to dark mode
+      themeIcon.className = 'ri-moon-line';
+      themeIcon.parentElement.title = 'Switch to Dark Mode';
+    }
+  }
+}
+
+/**
+ * Toggle between light and dark themes
+ * Called when user clicks the theme toggle button
+ */
+function toggleTheme() {
+  // Get current theme
+  const currentTheme = document.documentElement.hasAttribute('data-theme') ? 'dark' : 'light';
+  
+  // Toggle to opposite theme
+  const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  
+  // Apply new theme
+  applyTheme(newTheme);
+  
+  // Update icon
+  updateThemeIcon(newTheme);
+  
+  // Save preference to localStorage
+  localStorage.setItem('vidhur-theme', newTheme);
+  
+  // Add visual feedback
+  const toggleBtn = document.getElementById('theme-toggle');
+  if (toggleBtn) {
+    toggleBtn.style.transform = 'scale(0.9)';
+    setTimeout(() => {
+      toggleBtn.style.transform = 'scale(1)';
+    }, 150);
+  }
+  
+  // Show brief notification
+  const notification = `🎨 Switched to ${newTheme} mode`;
+  console.log(notification);
+  
+  // Optional: Show toast notification (uncomment if you want visual feedback)
+  // showThemeChangeNotification(newTheme);
+}
+
+/**
+ * Show a brief toast notification for theme change
+ * @param {string} theme - 'light' or 'dark'
+ */
+function showThemeChangeNotification(theme) {
+  // Create notification element
+  const notification = document.createElement('div');
+  notification.className = 'theme-notification';
+  notification.textContent = `Switched to ${theme} mode`;
+  notification.style.cssText = `
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--accent-color);
+    color: var(--bg-primary);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    z-index: 10001;
+    opacity: 0;
+    transform: translateX(100px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px var(--shadow-medium);
+  `;
+  
+  // Add to page
+  document.body.appendChild(notification);
+  
+  // Animate in
+  setTimeout(() => {
+    notification.style.opacity = '1';
+    notification.style.transform = 'translateX(0)';
+  }, 100);
+  
+  // Remove after 2 seconds
+  setTimeout(() => {
+    notification.style.opacity = '0';
+    notification.style.transform = 'translateX(100px)';
+    setTimeout(() => {
+      if (notification.parentNode) {
+        notification.parentNode.removeChild(notification);
+      }
+    }, 300);
+  }, 2000);
+}
+
+/**
+ * Get current theme
+ * @returns {string} 'light' or 'dark'
+ */
+function getCurrentTheme() {
+  return document.documentElement.hasAttribute('data-theme') ? 'dark' : 'light';
+}
+
+// Initialize theme when page loads
+document.addEventListener('DOMContentLoaded', initializeTheme);
+
+// Also initialize if DOM is already loaded
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initializeTheme);
+} else {
+  initializeTheme();
+}
